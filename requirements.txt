@@ -1,0 +1,16 @@
+langchain
+langgraph
+langsmith
+python-dotenv
+langchain-groq
+langchain-community
+pydantic
+langchain-huggingface
+sentence-transformers
+pypdf
+faiss-cpu
+rank_bm25
+flashrank
+fastapi
+uvicorn
+flashrank
