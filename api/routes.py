@@ -79,7 +79,6 @@ async def stream_generator(query: str, thread_id: str) -> AsyncGenerator[str, No
         async for event in agent_executor.astream_events(initial_state, config=config, version="v2"):
             kind = event["event"]
             tags = event.get("tags", [])
-            
             # Streaming LLM tokens only for the final response
             if kind == "on_chat_model_stream" and "final_response" in tags:
                 chunk = event["data"]["chunk"]
@@ -111,7 +110,7 @@ async def stream_generator(query: str, thread_id: str) -> AsyncGenerator[str, No
     except Exception as e:
         error_msg = str(e).lower()
         if any(keyword in error_msg for keyword in ["limit", "token", "length", "context"]):
-            yield f"data: {json.dumps({'type': 'error', 'content': 'Something went wronge'})}\n\n"
+            yield f"data: {json.dumps({'type': 'error', 'content': 'Something went wrong'})}\n\n"
         else:
             yield f"data: {json.dumps({'type': 'error', 'content': f'Internal Server Error: {str(e)}'})}\n\n"
 
@@ -120,7 +119,12 @@ async def chat_stream(request: QueryRequest):
     """Endpoint for streaming chat responses."""
     return StreamingResponse(
         stream_generator(request.query, request.thread_id),
-        media_type="text/event-stream"
+        media_type="text/event-stream",
+        headers={
+            "X-Accel-Buffering": "no",
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
     )
 
 if __name__ == "__main__":

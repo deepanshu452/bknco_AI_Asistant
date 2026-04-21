@@ -81,12 +81,13 @@ async def generate_node(state: AgentState):
     # Use full message history for context
     messages = [("system", system_msg)] + state["messages"]
     
-    response = None
-    async for chunk in llm_with_tools.astream(messages):
-        if response is None:
-            response = chunk
-        else:
-            response += chunk
+    # response = None
+    # async for chunk in llm_with_tools.astream(messages):
+    #     if response is None:
+    #         response = chunk
+    #     else:
+    #         response += chunk
+    response = await llm_with_tools.ainvoke(messages)
     
     print(f"RESPONSE CONTENT: {response.content[:50]}...")
     if hasattr(response, "tool_calls") and response.tool_calls:
