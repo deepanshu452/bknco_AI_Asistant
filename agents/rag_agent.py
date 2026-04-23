@@ -5,6 +5,7 @@ from langchain_groq import ChatGroq
 from utils.config import Config
 from prompts.qa_prompt import QA_SYSTEM_PROMPT, DIRECT_SYSTEM_PROMPT
 from tools.email_tool import send_contact_notification
+from tools.search_tool import web_search_tool
 from langgraph.prebuilt import ToolNode
 import asyncio
 
@@ -12,6 +13,9 @@ search_engine = HybridSearchEngine(Config.STATIC_DIR)
 reranker = Reranker(Config.RERANKER_MODEL)
 
 tools = [send_contact_notification]
+if web_search_tool:
+    tools.append(web_search_tool)
+
 llm = ChatGroq(model=Config.LLM_MODEL, streaming=True)
 classifier_llm = ChatGroq(model=Config.CLASSIFIER_MODEL, streaming=True) 
 llm_with_tools = llm.bind_tools(tools).with_config({"tags": ["final_response"]})

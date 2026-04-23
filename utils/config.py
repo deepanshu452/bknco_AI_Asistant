@@ -12,6 +12,8 @@ class Config:
     RERANKER_MODEL = "ms-marco-TinyBERT-L-2-v2" # Optimized for FlashRank
     STATIC_DIR = "static"
     DB_DIR = "db/faiss_index"
+
+    TAVILY_API_KEY=os.getenv("TAVILY_API_KEY")
     
     # Email Config
     SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
