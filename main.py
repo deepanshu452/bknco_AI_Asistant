@@ -11,6 +11,7 @@ def run_api():
     
     # Hugging Face Spaces uses port 7860 by default
     host = os.getenv("HOST", "0.0.0.0")
+    # host = os.getenv("HOST", "127.0.0.1")
     port = int(os.getenv("PORT", 7860))
     
     print("\n" + "="*50)

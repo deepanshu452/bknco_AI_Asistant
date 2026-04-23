@@ -14,3 +14,4 @@ flashrank
 fastapi
 uvicorn
 flashrank
+httpx
